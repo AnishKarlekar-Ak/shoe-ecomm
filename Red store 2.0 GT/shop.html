@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shop all products at Red Store — Filter by category, price, and rating.">
+<title>Shop — Red Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="loader"><div class="loader-logo">RED STORE</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<div id="scroll-progress"></div>
+<div class="page-transition"></div>
+<div class="search-overlay" id="search-overlay"><div class="search-box"><input type="text" id="search-input" placeholder="Search products..."><button class="search-close" id="search-close">✕</button></div></div>
+<div class="modal-overlay" id="quick-view-modal"><div class="modal"><button class="modal-close-btn" onclick="closeModal()">✕</button><h3 style="margin-bottom:20px;">Quick View</h3><div class="modal-body"></div></div></div>
+<div id="toast-container"></div>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+    <span class="logo-text">RED <span>STORE</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn search-btn" aria-label="Search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+    <a href="cart.html" class="nav-icon-btn cart-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></a>
+    <a href="login.html" class="nav-icon-btn" id="login-nav-link"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+    <button id="dark-toggle">🌙</button>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="shop.html">🛍️ Shop</a><a href="about.html">ℹ️ About</a><a href="contact.html">📞 Contact</a><a href="cart.html">🛒 Cart</a><a href="login.html">👤 Login</a>
+</div>
+
+<!-- Page Header -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span style="color:var(--white)">Shop</span></div>
+    <h1>Our Collection</h1>
+    <p>Discover premium products across all categories</p>
+  </div>
+</div>
+
+<section>
+  <!-- Mobile Filter Toggle -->
+  <button class="filter-toggle-btn btn-ripple" id="filter-toggle-btn">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+    Filter Products
+  </button>
+
+  <div class="shop-layout">
+    <!-- Sidebar -->
+    <aside class="filter-sidebar" id="filter-sidebar">
+      <h3 style="font-size:1rem;font-weight:800;margin-bottom:20px;">Filters</h3>
+
+      <div class="filter-section">
+        <p class="filter-title">Category</p>
+        <label class="filter-option"><input type="radio" name="cat" value="" checked onchange="applyFilters()"><span>All</span></label>
+        <label class="filter-option"><input type="radio" name="cat" value="Footwear" onchange="applyFilters()"><span>👟 Footwear</span></label>
+        <label class="filter-option"><input type="radio" name="cat" value="Clothing" onchange="applyFilters()"><span>👕 Clothing</span></label>
+        <label class="filter-option"><input type="radio" name="cat" value="Accessories" onchange="applyFilters()"><span>⌚ Accessories</span></label>
+        <label class="filter-option"><input type="radio" name="cat" value="Bags" onchange="applyFilters()"><span>🎒 Bags</span></label>
+      </div>
+
+      <div class="filter-section">
+        <p class="filter-title">Max Price: ₹<span id="price-val">30000</span></p>
+        <input type="range" class="price-range" id="price-range" min="1000" max="30000" value="30000" oninput="document.getElementById('price-val').textContent=this.value;applyFilters()">
+        <div class="price-vals"><span>₹1,000</span><span>₹30,000</span></div>
+      </div>
+
+      <div class="filter-section">
+        <p class="filter-title">Min Rating</p>
+        <label class="filter-option"><input type="radio" name="rating" value="0" checked onchange="applyFilters()"><span>⭐ All</span></label>
+        <label class="filter-option"><input type="radio" name="rating" value="4" onchange="applyFilters()"><span>⭐⭐⭐⭐ 4+</span></label>
+        <label class="filter-option"><input type="radio" name="rating" value="4.5" onchange="applyFilters()"><span>⭐⭐⭐⭐½ 4.5+</span></label>
+      </div>
+
+      <div class="filter-section">
+        <p class="filter-title">Availability</p>
+        <label class="filter-option"><input type="checkbox" id="in-stock-filter" onchange="applyFilters()"><span>In Stock Only</span></label>
+        <label class="filter-option"><input type="checkbox" id="on-sale-filter" onchange="applyFilters()"><span>On Sale</span></label>
+      </div>
+
+      <button class="clear-btn" onclick="clearFilters()">Clear All Filters</button>
+    </aside>
+
+    <!-- Products Area -->
+    <div>
+      <div class="shop-top">
+        <p class="results-count" id="results-count">Showing 8 products</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <select class="sort-select" id="sort-select" onchange="applyFilters()">
+            <option value="default">Sort: Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="newest">New Arrivals</option>
+          </select>
+          <div class="view-toggles">
+            <button class="view-btn active" id="grid-view-btn" title="Grid View" onclick="setView('grid',this)">▦</button>
+            <button class="view-btn" id="list-view-btn" title="List View" onclick="setView('list',this)">☰</button>
+          </div>
+        </div>
+      </div>
+      <div class="products-grid" id="shop-products-grid"></div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--black-2);border-top:1px solid var(--border);padding:30px 5%;text-align:center;">
+  <p style="color:var(--gray);font-size:.85rem;">© 2026 Red Store. All rights reserved.</p>
+</footer>
+
+<button id="back-top"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+<script>
+function applyFilters() {
+  const cat = document.querySelector('input[name="cat"]:checked')?.value || '';
+  const maxPrice = parseInt(document.getElementById('price-range')?.value || 30000);
+  const minRating = parseFloat(document.querySelector('input[name="rating"]:checked')?.value || 0);
+  const onSale = document.getElementById('on-sale-filter')?.checked;
+  const sort = document.getElementById('sort-select')?.value || 'default';
+
+  let filtered = window.PRODUCTS || [];
+  if (cat) filtered = filtered.filter(p => p.cat === cat);
+  filtered = filtered.filter(p => p.price <= maxPrice && p.rating >= minRating);
+  if (onSale) filtered = filtered.filter(p => p.oldPrice);
+
+  if (sort === 'price-low') filtered.sort((a,b) => a.price - b.price);
+  else if (sort === 'price-high') filtered.sort((a,b) => b.price - a.price);
+  else if (sort === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+
+  const grid = document.getElementById('shop-products-grid');
+  if (grid) grid.innerHTML = filtered.length
+    ? filtered.map((p,i) => window.renderProductCard(p,i)).join('')
+    : '<div style="text-align:center;padding:60px;color:var(--gray);grid-column:1/-1">No products match your filters.</div>';
+
+  const count = document.getElementById('results-count');
+  if (count) count.textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+}
+
+function clearFilters() {
+  document.querySelectorAll('input[name="cat"]')[0].checked = true;
+  document.querySelectorAll('input[name="rating"]')[0].checked = true;
+  document.getElementById('price-range').value = 30000;
+  document.getElementById('price-val').textContent = 30000;
+  document.getElementById('in-stock-filter').checked = false;
+  document.getElementById('on-sale-filter').checked = false;
+  document.getElementById('sort-select').value = 'default';
+  applyFilters();
+}
+
+function setView(mode, btn) {
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('shop-products-grid');
+  if (mode === 'list') { grid.style.gridTemplateColumns = '1fr'; }
+  else { grid.style.gridTemplateColumns = ''; }
+}
+
+// Filter toggle for mobile
+document.getElementById('filter-toggle-btn')?.addEventListener('click', () => {
+  document.getElementById('filter-sidebar').classList.toggle('mobile-open');
+});
+
+// URL param for category
+const urlCat = new URLSearchParams(window.location.search).get('cat');
+if (urlCat) {
+  const radio = document.querySelector(`input[name="cat"][value="${urlCat}"]`);
+  if (radio) radio.checked = true;
+}
+
+document.addEventListener('DOMContentLoaded', () => { setTimeout(applyFilters, 100); });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

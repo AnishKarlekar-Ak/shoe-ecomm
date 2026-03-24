@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — Red Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="loader"><div class="loader-logo">RED STORE</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<div id="toast-container"></div>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul>
+  <div class="nav-actions"><button id="dark-toggle">🌙</button></div>
+</nav>
+
+<div class="auth-page" style="padding-top:110px">
+  <div class="auth-card" style="max-width:520px">
+    <div class="auth-logo">
+      <div class="logo-icon" style="margin:0 auto 12px;width:48px;height:48px">
+        <svg viewBox="0 0 24 24" fill="white" width="26" height="26"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div style="font-size:1.2rem;font-weight:900;letter-spacing:2px">RED <span style="color:var(--red)">STORE</span></div>
+    </div>
+    <h1 class="auth-title">Create Account</h1>
+    <p class="auth-sub">Join the Red Store community today</p>
+
+    <form id="signup-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input class="form-control" id="fullname" type="text" placeholder="John Doe">
+        <span class="error-msg"></span>
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group" style="margin:0">
+          <label>Email *</label>
+          <input class="form-control" id="email" type="email" placeholder="you@email.com">
+          <span class="error-msg"></span>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Phone</label>
+          <input class="form-control" id="phone" type="tel" placeholder="+91 9876543210">
+          <span class="error-msg"></span>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:16px">
+        <label>Password</label>
+        <div style="position:relative">
+          <input class="form-control" id="password" type="password" placeholder="Min. 6 characters" style="padding-right:44px">
+          <button type="button" class="pw-toggle" data-target="password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem">👁️</button>
+        </div>
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <span id="strength-label" style="font-size:.72rem;color:var(--gray);margin-top:4px;display:block"></span>
+        <span class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <div style="position:relative">
+          <input class="form-control" id="confirm-password" type="password" placeholder="Repeat your password" style="padding-right:44px">
+          <button type="button" class="pw-toggle" data-target="confirm-password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem">👁️</button>
+        </div>
+        <span class="error-msg"></span>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:.85rem">
+          <input type="checkbox" id="terms" style="accent-color:var(--red);margin-top:2px;flex-shrink:0">
+          I agree to the <a href="#" style="color:var(--red)">Terms of Service</a> and <a href="#" style="color:var(--red)">Privacy Policy</a>
+        </label>
+      </div>
+      <button type="submit" class="btn-full btn-red btn-ripple">Create Account</button>
+    </form>
+
+    <div class="auth-footer" style="margin-top:20px">Already have an account? <a href="login.html">Sign in →</a></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script><script src="js/cart.js"></script><script src="js/animations.js"></script><script src="js/auth.js"></script>
+</body>
+</html>
