@@ -67,24 +67,39 @@ const DEFAULT_REVIEWS = {
   ]
 };
 
+function renderStarIcons(value) {
+  const rating = Math.max(0, Math.min(5, Number(value) || 0));
+  const full = Math.floor(rating);
+  const empty = 5 - full;
+  return `${'<i class="fa-solid fa-star" aria-hidden="true"></i>'.repeat(full)}${'<i class="fa-regular fa-star" aria-hidden="true"></i>'.repeat(empty)}`;
+}
+
 function getReviews(productId) {
-  const storedReviews = JSON.parse(localStorage.getItem(`reviews_${productId}`) || '[]');
-  const defaultReviews = DEFAULT_REVIEWS[productId] || [];
+  const key = String(productId || '1');
+  const numericKey = Number(key);
+  const storedReviews = JSON.parse(localStorage.getItem(`reviews_${key}`) || '[]');
+  const defaultReviews = DEFAULT_REVIEWS[key] || DEFAULT_REVIEWS[numericKey] || [];
   return [...defaultReviews, ...storedReviews];
 }
 
 function saveReview(productId, review) {
-  const reviews = JSON.parse(localStorage.getItem(`reviews_${productId}`) || '[]');
+  const key = String(productId || '1');
+  const reviews = JSON.parse(localStorage.getItem(`reviews_${key}`) || '[]');
   reviews.push({
     ...review,
     date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   });
-  localStorage.setItem(`reviews_${productId}`, JSON.stringify(reviews));
+  localStorage.setItem(`reviews_${key}`, JSON.stringify(reviews));
+}
+
+function getProductIdFromUrl() {
+  const raw = new URLSearchParams(window.location.search).get('id');
+  if (!raw) return '1';
+  return decodeURIComponent(raw);
 }
 
 function renderReviews() {
-  const params = new URLSearchParams(window.location.search);
-  const productId = parseInt(params.get('id') || '1');
+  const productId = getProductIdFromUrl();
   const reviewsList = document.getElementById('reviews-list');
   
   if (!reviewsList) return;
@@ -102,7 +117,7 @@ function renderReviews() {
         <div class="reviewer-avatar">${r.name.split(' ').map(n=>n[0]).join('')}</div>
         <div>
           <div class="reviewer-name">${r.name}</div>
-          <div class="review-date">${r.date} · <span style="color:#ffc107">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div>
+          <div class="review-date">${r.date} · <span style="color:#ffc107">${renderStarIcons(r.rating)}</span></div>
         </div>
       </div>
       <p class="review-text">${r.text}</p>
@@ -120,7 +135,7 @@ function updateProductMetrics(productId, reviews) {
   const ratingEl = document.querySelector('.detail-rate');
   if (ratingEl) {
     ratingEl.innerHTML = `
-      <span style="color:#ffc107;font-size:1.1rem;">${'★'.repeat(Math.floor(avgRating))}${'☆'.repeat(5-Math.floor(avgRating))}</span>
+      <span style="color:#ffc107;font-size:1.1rem;">${renderStarIcons(avgRating)}</span>
       <span style="font-weight:700;">${avgRating}</span>
       <span style="color:var(--gray);font-size:.875rem;">(${totalReviews} reviews)</span>
     `;
@@ -144,8 +159,13 @@ function initReviewForm() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       
-      const productId = parseInt(new URLSearchParams(window.location.search).get('id') || '1');
-      const rating = parseInt(form.querySelector('input[name="rating"]:checked').value);
+      const productId = getProductIdFromUrl();
+      const selectedRating = form.querySelector('input[name="rating"]:checked');
+      if (!selectedRating) {
+        if (window.showToast) showToast('Please choose a rating', 'error');
+        return;
+      }
+      const rating = parseInt(selectedRating.value, 10);
       const name = document.getElementById('review-name').value;
       const text = document.getElementById('review-comment').value;
 

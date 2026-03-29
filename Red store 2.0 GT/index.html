@@ -3,29 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Red Store — Premium fashion, footwear and accessories. Shop the latest trending styles.">
-<title>Red Store — Premium Fashion & Lifestyle</title>
+<meta name="description" content="Red Store premium fashion and lifestyle products.">
+<title>Red Store - Premium Fashion</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-
-<!-- Loader -->
-<div id="loader">
-  <div class="loader-logo">RED STORE</div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-</div>
-
-<!-- Scroll Progress -->
+<div id="loader"><div class="loader-logo">RED STORE</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
 <div id="scroll-progress"></div>
-
-<!-- Page Transition -->
 <div class="page-transition"></div>
+<div id="toast-container"></div>
 
-<!-- Search Overlay -->
 <div class="search-overlay" id="search-overlay">
   <div class="search-box">
     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#888"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -34,30 +27,22 @@
   </div>
 </div>
 
-<!-- Quick View Modal -->
 <div class="modal-overlay" id="quick-view-modal">
   <div class="modal">
     <button class="modal-close-btn" onclick="closeModal()">✕</button>
-    <h3 style="margin-bottom:20px;font-size:1rem;font-weight:700;">Quick View</h3>
+    <h3 style="margin-bottom:12px">Quick View</h3>
     <div class="modal-body"></div>
   </div>
 </div>
 
-<!-- Toast Container -->
-<div id="toast-container"></div>
-
-<!-- NAVBAR -->
 <nav id="navbar">
   <a href="index.html" class="nav-logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-    </div>
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
     <span class="logo-text">RED <span>STORE</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="index.html" class="active">Home</a></li>
     <li><a href="shop.html">Shop</a></li>
-    <li><a href="shop.html#categories">Categories</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
@@ -72,286 +57,138 @@
     <a href="login.html" class="nav-icon-btn" id="login-nav-link" aria-label="Login">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </a>
-    <button id="dark-toggle" aria-label="Toggle theme">🌙</button>
-    <div class="hamburger" id="hamburger">
-      <span></span><span></span><span></span>
-    </div>
+    <button id="dark-toggle" aria-label="Toggle theme"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
   </div>
 </nav>
 
-<!-- Mobile Menu -->
 <div class="mobile-menu" id="mobile-menu">
-  <a href="index.html">🏠 Home</a>
-  <a href="shop.html">🛍️ Shop</a>
-  <a href="about.html">ℹ️ About</a>
-  <a href="contact.html">📞 Contact</a>
-  <a href="cart.html">🛒 Cart</a>
-  <a href="login.html">👤 Login</a>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart</a>
+  <a href="login.html">Login</a>
 </div>
 
-<!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="carousel-progress"></div>
   <div class="hero-slider">
-    <!-- Slide 1: Footwear -->
-    <div class="hero-slide active" id="hero-slide-footwear" data-index="0">
+    <div class="hero-slide active" data-index="0">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="hero-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Premium Footwear 2026
-          </div>
-          <h1 class="hero-title">
-            <span class="line">Step Into The</span>
-            <span class="line accent">Future Of</span>
-            <span class="line">Comfort</span>
-          </h1>
-          <p class="hero-desc">Experience unparalleled performance and style with our highly-anticipated Midnight Strider series.</p>
-          <div class="hero-actions">
-            <a href="shop.html?cat=Footwear" class="btn-primary btn-ripple" id="btn-explore-footwear">Explore Footwear</a>
+          <div class="hero-badge">Premium Footwear 2026</div>
+          <h1 class="hero-title"><span class="line">Bold Looks.</span><span class="line accent">Real Comfort.</span><span class="line">Everyday.</span></h1>
+          <p class="hero-desc">Discover premium footwear and street-ready essentials crafted for modern movement.</p>
+          <div class="hero-actions"><a href="shop.html?cat=Footwear" class="btn-primary btn-ripple">Explore Footwear</a></div>
+          <div class="hero-stats">
+            <div><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+            <div><div class="stat-num">200+</div><div class="stat-label">Products</div></div>
+            <div><div class="stat-num">4.9</div><div class="stat-label">Rating</div></div>
           </div>
         </div>
-        <div class="hero-visual">
-          <a href="product.html?id=10" class="hero-img-wrap" style="display:block">
-            <img src="images/products/midnight-strider-v2.png?v=3" alt="Midnight Strider" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#1a0000,#2a0000);align-items:center;justify-content:center;font-size:12rem;opacity:0.6;">👟</div>
-          </a>
-        </div>
+        <div class="hero-visual"><a href="product.html?id=10"><img src="images/products/midnight-strider-v2.png" alt="Midnight Strider"></a></div>
       </div>
     </div>
-    <!-- Slide 2: Watches -->
     <div class="hero-slide" data-index="1">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="hero-badge">Luxury Accessories</div>
-          <h1 class="hero-title">
-            <span class="line">Time To Define</span>
-            <span class="line accent">Your Premium</span>
-            <span class="line">Lifestyle</span>
-          </h1>
-          <p class="hero-desc">Elegant timepieces crafted for precision and designed for the discerning individual.</p>
-          <div class="hero-actions">
-            <a href="shop.html?cat=Accessories" class="btn-primary btn-ripple">Explore Accessories</a>
-          </div>
+          <div class="hero-badge">Accessories Collection</div>
+          <h1 class="hero-title"><span class="line">Details That</span><span class="line accent">Define You</span><span class="line">Everywhere.</span></h1>
+          <p class="hero-desc">Watches, caps and everyday essentials that elevate your personal style.</p>
+          <div class="hero-actions"><a href="shop.html?cat=Accessories" class="btn-primary btn-ripple">Explore Accessories</a></div>
         </div>
-        <div class="hero-visual">
-          <a href="product.html?id=3" class="hero-img-wrap" style="display:block">
-            <img src="images/products/product-3.png" alt="Watch" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#1a0000,#2a0000);align-items:center;justify-content:center;font-size:12rem;opacity:0.6;">⌚</div>
-          </a>
-        </div>
+        <div class="hero-visual"><a href="product.html?id=3"><img src="images/products/redcore-watch.png" alt="RedCore Watch"></a></div>
       </div>
     </div>
-    <!-- Slide 3: Clothing -->
     <div class="hero-slide" data-index="2">
       <div class="hero-grid">
         <div class="hero-content">
-          <div class="hero-badge">Urban Style</div>
-          <h1 class="hero-title">
-            <span class="line">Wear The</span>
-            <span class="line accent">Revolution</span>
-            <span class="line">With Style</span>
-          </h1>
-          <p class="hero-desc">Discover our premium community of fashion crafted for those who dare to stand out.</p>
-          <div class="hero-actions">
-            <a href="shop.html?cat=Clothing" class="btn-primary btn-ripple">Shop Clothing</a>
-          </div>
+          <div class="hero-badge">Urban Clothing</div>
+          <h1 class="hero-title"><span class="line">Wear The</span><span class="line accent">Statement</span><span class="line">Confidently.</span></h1>
+          <p class="hero-desc">Build your rotation with durable, premium, street-inspired clothing.</p>
+          <div class="hero-actions"><a href="shop.html?cat=Clothing" class="btn-primary btn-ripple">Shop Clothing</a></div>
         </div>
-        <div class="hero-visual">
-          <a href="product.html?id=2" class="hero-img-wrap" style="display:block">
-            <img src="images/products/product-2.png" alt="Clothing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#1a0000,#2a0000);align-items:center;justify-content:center;font-size:12rem;opacity:0.6;">👕</div>
-          </a>
-        </div>
+        <div class="hero-visual"><a href="product.html?id=2"><img src="images/products/product-2.png" alt="Stealth Hoodie"></a></div>
       </div>
     </div>
   </div>
-  <div class="carousel-nav">
-    <div class="dot active" data-index="0"></div>
-    <div class="dot" data-index="1"></div>
-    <div class="dot" data-index="2"></div>
-  </div>
+  <div class="carousel-nav"><div class="dot active" data-index="0"></div><div class="dot" data-index="1"></div><div class="dot" data-index="2"></div></div>
 </section>
 
-<!-- ===== CATEGORIES ===== -->
-<section id="categories" style="padding-top:40px;">
+<section id="categories">
   <div class="section-header reveal">
-    <p class="section-tag">Browse</p>
-    <h2 class="section-title">Shop by Category</h2>
-    <p class="section-sub">Find exactly what you're looking for</p>
+    <p class="section-tag">Categories</p>
+    <h2 class="section-title">Shop Your Style</h2>
   </div>
   <div class="categories-grid">
-    <a href="shop.html?cat=Footwear" class="cat-card reveal">
-      <div class="cat-icon">👟</div>
-      <div class="cat-name">Footwear</div>
-      <div class="cat-count">24 Products</div>
-    </a>
-    <a href="shop.html?cat=Clothing" class="cat-card reveal">
-      <div class="cat-icon">👕</div>
-      <div class="cat-name">Clothing</div>
-      <div class="cat-count">48 Products</div>
-    </a>
-    <a href="shop.html?cat=Accessories" class="cat-card reveal">
-      <div class="cat-icon">⌚</div>
-      <div class="cat-name">Accessories</div>
-      <div class="cat-count">32 Products</div>
-    </a>
-    <a href="shop.html?cat=Bags" class="cat-card reveal">
-      <div class="cat-icon">🎒</div>
-      <div class="cat-name">Bags</div>
-      <div class="cat-count">18 Products</div>
-    </a>
-    <a href="shop.html?cat=Sports" class="cat-card reveal">
-      <div class="cat-icon">🏋️</div>
-      <div class="cat-name">Sports</div>
-      <div class="cat-count">36 Products</div>
-    </a>
-    <a href="shop.html" class="cat-card reveal" style="border:2px dashed rgba(230,0,0,0.3);background:rgba(230,0,0,0.05);">
-      <div class="cat-icon">🛍️</div>
-      <div class="cat-name">View All</div>
-      <div class="cat-count" style="color:var(--red);">Shop Everything</div>
-    </a>
+    <a href="shop.html?cat=Footwear" class="cat-card reveal"><div class="cat-icon"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i></div><div class="cat-name">Footwear</div></a>
+    <a href="shop.html?cat=Clothing" class="cat-card reveal"><div class="cat-icon"><i class="fa-solid fa-shirt" aria-hidden="true"></i></div><div class="cat-name">Clothing</div></a>
+    <a href="shop.html?cat=Accessories" class="cat-card reveal"><div class="cat-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></div><div class="cat-name">Accessories</div></a>
+    <a href="shop.html?cat=Bags" class="cat-card reveal"><div class="cat-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></div><div class="cat-name">Bags</div></a>
   </div>
 </section>
 
-<!-- ===== FEATURED PRODUCTS ===== -->
 <section>
-  <div class="section-header reveal">
-    <p class="section-tag">Featured</p>
-    <h2 class="section-title">Best Sellers</h2>
-    <p class="section-sub">Our most loved products this season</p>
-  </div>
+  <div class="section-header reveal"><p class="section-tag">Featured</p><h2 class="section-title">Best Sellers</h2></div>
   <div class="products-grid" id="featured-products"></div>
-  <div style="text-align:center;margin-top:40px;">
-    <a href="shop.html" class="btn-secondary">View All Products →</a>
-  </div>
 </section>
 
-<!-- ===== PROMO BANNER ===== -->
-<section style="padding-top:0">
+<section>
   <div class="promo-banner">
     <div class="promo-content">
-      <p class="promo-tag">LIMITED TIME OFFER</p>
-      <h2 class="promo-title">Up to 40% Off<br>On Select Items</h2>
-      <p class="promo-desc">Don't miss out on our biggest sale of the year. Exclusive deals on premium products.</p>
-      <a href="shop.html" class="btn-white btn-ripple">Shop the Sale →</a>
+      <p class="promo-tag">Limited Offer</p>
+      <h2 class="promo-title">Up to 40% Off</h2>
+      <p class="promo-desc">Top picks, premium quality, exclusive pricing for a limited time.</p>
+      <a href="shop.html" class="btn-white btn-ripple">Shop Now</a>
     </div>
-    <div class="promo-visual">🔥</div>
+    <div class="promo-visual"><i class="fa-solid fa-fire" aria-hidden="true"></i></div>
   </div>
 </section>
 
-<!-- ===== TRENDING PRODUCTS ===== -->
 <section>
-  <div class="section-header reveal">
-    <p class="section-tag">Trending</p>
-    <h2 class="section-title">What's Hot Right Now</h2>
-  </div>
+  <div class="section-header reveal"><p class="section-tag">Trending</p><h2 class="section-title">Hot Right Now</h2></div>
   <div class="products-grid" id="trending-products"></div>
 </section>
 
-<!-- ===== TESTIMONIALS ===== -->
-<section style="background:var(--black-2);border-radius:var(--radius-lg);margin:0 5%;">
-  <div class="section-header reveal">
-    <p class="section-tag">Reviews</p>
-    <h2 class="section-title">What Our Customers Say</h2>
-  </div>
-  <div class="testimonials-wrap">
-    <div class="testimonial-card reveal">
-      <div class="testi-quote">"</div>
-      <p class="testi-text">Red Store has the best quality products I've ever bought. The sneakers are incredibly comfortable and stylish. Delivery was super fast!</p>
-      <div class="testi-author">
-        <div class="testi-avatar">AK</div>
-        <div><div class="testi-name">Arjun Kapoor</div><div class="testi-role">Verified Buyer ⭐⭐⭐⭐⭐</div></div>
-      </div>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testi-quote">"</div>
-      <p class="testi-text">Absolutely love the hoodie I bought. Premium quality, fits perfectly, and the design is so clean. Will definitely buy again!</p>
-      <div class="testi-author">
-        <div class="testi-avatar">PS</div>
-        <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Verified Buyer ⭐⭐⭐⭐⭐</div></div>
-      </div>
-    </div>
-    <div class="testimonial-card reveal">
-      <div class="testi-quote">"</div>
-      <p class="testi-text">The Red Core Watch is stunning. Looks so premium in person. Red Store is now my go-to for all fashion purchases.</p>
-      <div class="testi-author">
-        <div class="testi-avatar">RV</div>
-        <div><div class="testi-name">Rahul Verma</div><div class="testi-role">Verified Buyer ⭐⭐⭐⭐⭐</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== NEWSLETTER ===== -->
 <section>
   <div class="newsletter reveal">
-    <p class="section-tag">Stay Updated</p>
-    <h2 class="newsletter-title">Subscribe to Our Newsletter</h2>
-    <p class="newsletter-sub">Get exclusive deals, new arrivals and style tips delivered to your inbox.</p>
+    <p class="section-tag">Newsletter</p>
+    <h2 class="newsletter-title">Get Drops First</h2>
+    <p class="newsletter-sub">New launches, sales, and exclusive offers in your inbox.</p>
     <form class="newsletter-form" onsubmit="handleNewsletter(event)">
-      <input type="email" placeholder="Enter your email address" required>
-      <button type="submit" class="btn-primary btn-ripple" style="border-radius:99px;padding:14px 28px;">Subscribe</button>
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn-primary btn-ripple">Subscribe</button>
     </form>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <a href="index.html" class="nav-logo" style="margin-bottom:12px">
-        <div class="logo-icon"><svg viewBox="0 0 24 24" fill="white" width="16" height="16"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <span class="logo-text">RED <span>STORE</span></span>
-      </a>
-      <p>Premium fashion & lifestyle brand. We craft experiences that inspire confidence and style.</p>
-      <div class="social-links">
-        <a href="#" class="social-link" title="Instagram">📸</a>
-        <a href="#" class="social-link" title="Twitter">🐦</a>
-        <a href="#" class="social-link" title="Facebook">👍</a>
-        <a href="#" class="social-link" title="YouTube">▶️</a>
-      </div>
+      <a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white" width="16" height="16"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a>
+      <p>Premium fashion and lifestyle products built for bold everyday style.</p>
     </div>
-    <div class="footer-col">
-      <h4>Shop</h4>
-      <a href="shop.html?cat=Footwear">Footwear</a>
-      <a href="shop.html?cat=Clothing">Clothing</a>
-      <a href="shop.html?cat=Accessories">Accessories</a>
-      <a href="shop.html?cat=Bags">Bags</a>
-      <a href="shop.html">New Arrivals</a>
-      <a href="shop.html">Sale</a>
-    </div>
-    <div class="footer-col">
-      <h4>Account</h4>
-      <a href="login.html">Login</a>
-      <a href="signup.html">Sign Up</a>
-      <a href="dashboard.html">My Orders</a>
-      <a href="dashboard.html">Wishlist</a>
-      <a href="cart.html">Cart</a>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <a href="about.html">About Us</a>
-      <a href="contact.html">Contact</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-      <a href="#">Returns</a>
-    </div>
+    <div class="footer-col"><h4>Shop</h4><a href="shop.html">All Products</a><a href="shop.html?cat=Footwear">Footwear</a><a href="shop.html?cat=Clothing">Clothing</a><a href="shop.html?cat=Accessories">Accessories</a></div>
+    <div class="footer-col"><h4>Account</h4><a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="dashboard.html">Dashboard</a><a href="cart.html">Cart</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Red Store. All rights reserved.</p>
-    <p>Made with ❤️ for premium shoppers</p>
-  </div>
+  <div class="footer-bottom"><p>© 2026 Red Store. All rights reserved.</p></div>
 </footer>
 
-<!-- Back to Top -->
-<button id="back-top" aria-label="Back to top">
-  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
-</button>
+<button id="back-top" aria-label="Back to top"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
 
+<script>
+function handleNewsletter(e) {
+  e.preventDefault();
+  if (window.showToast) showToast('Subscribed successfully!');
+  e.target.reset();
+}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/api.js"></script>
 <script src="js/main.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/animations.js"></script>

@@ -3,72 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login — Red Store</title>
+<title>Login - Red Store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div id="loader"><div class="loader-logo">RED STORE</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
 <div id="toast-container"></div>
 
-<nav id="navbar">
-  <a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a>
-  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul>
-  <div class="nav-actions"><button id="dark-toggle">🌙</button></div>
-</nav>
+<nav id="navbar"><a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul><div class="nav-actions"><button id="dark-toggle"><i class="fa-regular fa-moon" aria-hidden="true"></i></button></div></nav>
 
 <div class="auth-page">
   <div class="auth-card">
-    <div class="auth-logo">
-      <div class="logo-icon" style="margin:0 auto 12px;width:48px;height:48px">
-        <svg viewBox="0 0 24 24" fill="white" width="26" height="26"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      </div>
-      <div style="font-size:1.2rem;font-weight:900;letter-spacing:2px">RED <span style="color:var(--red)">STORE</span></div>
-    </div>
     <h1 class="auth-title">Welcome Back</h1>
-    <p class="auth-sub">Sign in to your account to continue</p>
-
+    <p class="auth-sub">Sign in to continue shopping.</p>
     <form id="login-form">
-      <div class="form-group">
-        <label>Email Address</label>
-        <input class="form-control" id="login-email" type="email" placeholder="your@email.com">
-        <span class="error-msg"></span>
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <div style="position:relative">
-          <input class="form-control" id="login-password" type="password" placeholder="Enter your password" style="padding-right:44px">
-          <button type="button" class="pw-toggle" data-target="login-password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem">👁️</button>
-        </div>
-        <span class="error-msg"></span>
-      </div>
-      <div class="remember-row">
-        <label><input type="checkbox" id="remember" style="accent-color:var(--red)"> Remember me</label>
-        <a href="#" class="forgot-link">Forgot password?</a>
-      </div>
+      <div class="form-group"><label>Email</label><input class="form-control" id="login-email" type="email"><span class="error-msg"></span></div>
+      <div class="form-group"><label>Password</label><div style="position:relative"><input class="form-control" id="login-password" type="password" style="padding-right:44px"><button type="button" class="pw-toggle" data-target="login-password" style="position:absolute;right:12px;top:50%;transform:translateY(-50%)"><i class="fa-regular fa-eye" aria-hidden="true"></i></button></div><span class="error-msg"></span></div>
       <button type="submit" class="btn-full btn-red btn-ripple">Sign In</button>
     </form>
-
-    <div class="auth-divider"><span>or continue with</span></div>
-    <div style="display:flex;gap:10px">
-      <button class="btn-full btn-outline" onclick="showToast('Google login coming soon!')">🌐 Google</button>
-      <button class="btn-full btn-outline" onclick="showToast('Apple login coming soon!')">🍎 Apple</button>
-    </div>
-
-    <div class="auth-footer">Don't have an account? <a href="signup.html">Create one →</a></div>
-
-    <!-- Demo hint -->
-    <div style="margin-top:20px;padding:12px;background:rgba(230,0,0,0.08);border:1px solid rgba(230,0,0,0.2);border-radius:10px;font-size:.78rem;color:var(--gray);text-align:center">
-      💡 Demo: Sign up first, then log in with your credentials.
-    </div>
+    <div class="auth-footer">New here? <a href="signup.html">Create account</a></div>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.js"></script><script src="js/cart.js"></script><script src="js/animations.js"></script><script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
+

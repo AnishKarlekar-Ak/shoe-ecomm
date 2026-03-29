@@ -3,116 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Detail — Red Store</title>
+<title>Product Detail - Red Store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="css/responsive.css">
-<style>
-/* Amazon-style Zoom Effect */
-.gallery-main {
-  position: relative;
-  overflow: hidden;
-  cursor: crosshair;
-}
-.gallery-main img {
-  transition: transform 0.1s ease-out;
-  pointer-events: none;
-}
-.gallery-main:hover img {
-  transform: scale(1.8);
-}
-
-/* Virtual Angles Styling */
-.thumb-angle {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: all 0.3s ease;
-}
-.thumb.active {
-  border-color: var(--red) !important;
-  box-shadow: 0 0 0 2px rgba(230, 0, 0, 0.1);
-}
-.thumb:hover .thumb-angle {
-  transform: scale(1.1);
-}
-
-/* Review Form & Stars Styling */
-.star-rating {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  gap: 5px;
-  margin-bottom: 15px;
-}
-.star-rating input {
-  display: none;
-}
-.star-rating label {
-  font-size: 1.8rem;
-  color: var(--gray);
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.star-rating label:hover,
-.star-rating label:hover ~ label,
-.star-rating input:checked ~ label {
-  color: #ffc107;
-}
-
-.review-form-container {
-  background: var(--black-2);
-  border: 1px solid var(--border);
-  padding: 30px;
-  border-radius: 16px;
-  margin-bottom: 40px;
-}
-.review-input-group {
-  margin-bottom: 20px;
-}
-.review-input-group label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--gray);
-}
-.review-input-group input, 
-.review-input-group textarea {
-  width: 100%;
-  background: var(--black-3);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  color: var(--white);
-  font-family: inherit;
-  transition: border-color 0.3s;
-}
-.review-input-group input:focus, 
-.review-input-group textarea:focus {
-  outline: none;
-  border-color: var(--red);
-}
-.submit-review-btn {
-  background: var(--red);
-  color: white;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
-}
-.submit-review-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-}
-.submit-review-btn:active {
-  transform: translateY(0);
-}
-</style>
 </head>
 <body>
 <div id="loader"><div class="loader-logo">RED STORE</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
@@ -121,28 +19,18 @@
 <div id="toast-container"></div>
 
 <nav id="navbar">
-  <a href="index.html" class="nav-logo">
-    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-    <span class="logo-text">RED <span>STORE</span></span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="shop.html" class="active">Shop</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
+  <a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html" class="active">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
   <div class="nav-actions">
     <a href="cart.html" class="nav-icon-btn cart-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></a>
     <a href="login.html" class="nav-icon-btn" id="login-nav-link"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
-    <button id="dark-toggle">🌙</button>
+    <button id="dark-toggle"><i class="fa-regular fa-moon" aria-hidden="true"></i></button>
     <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
   </div>
 </nav>
-<div class="mobile-menu" id="mobile-menu">
-  <a href="index.html">🏠 Home</a><a href="shop.html">🛍️ Shop</a><a href="cart.html">🛒 Cart</a><a href="login.html">👤 Login</a>
-</div>
+<div class="mobile-menu" id="mobile-menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a href="login.html">Login</a></div>
 
-<div class="page-hero" style="padding:110px 5% 50px;">
+<div class="page-hero">
   <div class="page-hero-content">
     <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span id="bc-name" style="color:var(--white)">Product</span></div>
   </div>
@@ -150,153 +38,96 @@
 
 <section>
   <div class="product-detail" id="product-detail">
-    <!-- Rendered by JS -->
-    <div style="text-align:center;padding:60px;grid-column:1/-1;color:var(--gray);">Loading product...</div>
+    <div style="text-align:center;padding:40px;grid-column:1/-1;color:var(--gray)">Loading product...</div>
   </div>
 
-  <!-- Reviews Section -->
-  <div style="margin-top:60px;">
-    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-      <h3 style="font-size:1.5rem;font-weight:800;margin:0;">Customer Reviews</h3>
-      <button id="toggle-review-form" class="btn-secondary" style="padding: 8px 16px; border-radius: 8px; font-size: 0.9rem;">Write a Review</button>
+  <div style="margin-top:32px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <h3 style="margin:0">Customer Reviews</h3>
+      <button id="toggle-review-form" class="btn-secondary">Write a Review</button>
     </div>
-
-    <!-- Review Form (Hidden by default) -->
-    <div id="review-form-wrapper" style="display:none;">
-      <div class="review-form-container">
-        <h4 style="margin-top:0; margin-bottom:20px;">Share your experience</h4>
+    <div id="review-form-wrapper" style="display:none">
+      <div class="review-form-container" style="background:var(--dark-card);border:1px solid var(--border);padding:20px;border-radius:12px;margin-bottom:20px">
+        <h4 style="margin:0 0 14px">Share your experience</h4>
         <form id="product-review-form">
-          <div class="review-input-group">
+          <div class="review-input-group" style="margin-bottom:14px">
             <label>Rating</label>
-            <div class="star-rating">
-              <input type="radio" id="star5" name="rating" value="5" required/><label for="star5" title="5 stars">★</label>
-              <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars">★</label>
-              <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars">★</label>
-              <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars">★</label>
-              <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star">★</label>
+            <div class="star-rating" style="display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px">
+              <input type="radio" id="star5" name="rating" value="5"><label for="star5"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+              <input type="radio" id="star4" name="rating" value="4"><label for="star4"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+              <input type="radio" id="star3" name="rating" value="3"><label for="star3"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+              <input type="radio" id="star2" name="rating" value="2"><label for="star2"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
+              <input type="radio" id="star1" name="rating" value="1"><label for="star1"><i class="fa-solid fa-star" aria-hidden="true"></i></label>
             </div>
           </div>
-          <div class="review-input-group">
-            <label for="review-name">Your Name</label>
-            <input type="text" id="review-name" placeholder="John Doe" required>
-          </div>
-          <div class="review-input-group">
-            <label for="review-comment">Your Review</label>
-            <textarea id="review-comment" rows="4" placeholder="What did you like or dislike?" required></textarea>
-          </div>
-          <button type="submit" class="submit-review-btn">Post Review</button>
+          <div class="review-input-group" style="margin-bottom:12px"><label for="review-name">Your Name</label><input class="form-control" type="text" id="review-name" required></div>
+          <div class="review-input-group" style="margin-bottom:14px"><label for="review-comment">Your Review</label><textarea class="form-control" id="review-comment" rows="4" required></textarea></div>
+          <button type="submit" class="btn-primary btn-ripple">Post Review</button>
         </form>
       </div>
     </div>
-
-    <div id="reviews-list">
-      <div style="text-align:center;padding:40px;color:var(--gray);">Loading reviews...</div>
-    </div>
+    <div id="reviews-list"><div style="text-align:center;padding:24px;color:var(--gray)">Loading reviews...</div></div>
   </div>
 
-  <!-- Related Products -->
-  <div style="margin-top:60px;">
-    <div class="section-header" style="text-align:left;margin-bottom:32px;">
-      <p class="section-tag">You May Also Like</p>
-      <h3 class="section-title" style="font-size:1.5rem;">Related Products</h3>
-    </div>
+  <div style="margin-top:36px">
+    <div class="section-header" style="text-align:left"><p class="section-tag">You May Also Like</p><h3 class="section-title" style="font-size:1.4rem">Related Products</h3></div>
     <div class="products-grid" id="related-products"></div>
   </div>
 </section>
 
-<footer style="background:var(--black-2);border-top:1px solid var(--border);padding:30px 5%;text-align:center;margin-top:40px;">
-  <p style="color:var(--gray);font-size:.85rem;">© 2026 Red Store. All rights reserved.</p>
-</footer>
+<footer style="background:var(--black-2);border-top:1px solid var(--border);padding:24px 5%;text-align:center"><p style="color:var(--gray);font-size:.85rem">© 2026 Red Store. All rights reserved.</p></footer>
 <button id="back-top"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
 
 <script>
 let selectedSize = '';
 let selectedColor = '';
 let productQty = 1;
-let currentProductId = 1;
+let currentProductId = '1';
+
+function renderStars(rating) {
+  const full = Math.max(0, Math.floor(Number(rating) || 0));
+  const empty = Math.max(0, 5 - full);
+  return `${'<i class="fa-solid fa-star" aria-hidden="true"></i>'.repeat(full)}${'<i class="fa-regular fa-star" aria-hidden="true"></i>'.repeat(empty)}`;
+}
 
 function renderProductDetail(p) {
   if (!p) return;
   currentProductId = p.id;
-  document.title = p.name + ' — Red Store';
+  window.__currentViewedProduct = p;
+  document.title = `${p.name} - Red Store`;
   document.getElementById('bc-name').textContent = p.name;
   const savings = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-  const emoji = window.getCatEmoji ? getCatEmoji(p.cat) : '🛍️';
-
-  const mainImgHtml = p.img 
-    ? `<img src="${p.img}" alt="${p.name}" style="max-width:100%;max-height:100%;object-fit:contain;" id="main-product-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-       <div style="display:none;font-size:8rem;" id="main-img-placeholder">${emoji}</div>`
-    : `<div style="font-size:8rem;">${emoji}</div>`;
-
-  const thumbnails = (p.gallery && p.gallery.length > 0) ? p.gallery : [p.img].filter(Boolean);
+  const emoji = window.getCatEmoji ? getCatEmoji(p.cat) : '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>';
+  const thumbnails = (p.gallery && p.gallery.length) ? p.gallery : [p.img].filter(Boolean);
 
   document.getElementById('product-detail').innerHTML = `
     <div>
-      <div class="gallery-main" id="gallery-main" style="background:var(--black-3);border-radius:12px;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
-        ${p.img ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;transform:scale(1.2);" id="main-product-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
-        <div style="display:none;font-size:8rem;" id="main-img-placeholder">${emoji}</div>
+      <div class="gallery-main" style="background:var(--black-3);border-radius:12px;min-height:340px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;transform:scale(1.1)" id="main-product-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ''}
+        <div id="main-img-placeholder" style="display:${p.img ? 'none' : 'flex'};font-size:6rem">${emoji}</div>
       </div>
-      ${thumbnails.length > 1 ? `<div class="gallery-thumbs" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;">
-        ${thumbnails.map((img, i) => {
-          return `
-          <div class="thumb ${i===0?'active':''}" 
-               onclick="selectProductThumb('${img}', this, 'transform:scale(1.2);')" 
-               title="View ${i+1}"
-               style="background:var(--black-3);border-radius:8px;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent;transition:all 0.3s;">
-            <div style="width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-              ${img ? `<img src="${img}" class="thumb-angle" style="width:100%;height:100%;object-fit:contain;transform:scale(1.2);">` : `<span style="font-size:1.5rem;">${emoji}</span>`}
-            </div>
-          </div>`;
-        }).join('')}
-      </div>` : ''}
+      ${thumbnails.length > 1 ? `<div class="gallery-thumbs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">${thumbnails.map((img, i) => `<div class="thumb ${i===0?'active':''}" onclick="selectProductThumb('${img}', this, 'transform:scale(1.1);')" style="background:var(--black-3);border-radius:8px;min-height:72px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent">${img ? `<img src="${img}" class="thumb-angle" style="width:100%;height:100%;object-fit:contain">` : `<span>${emoji}</span>`}</div>`).join('')}</div>` : ''}
     </div>
     <div class="product-detail-info">
       <p class="detail-cat">${p.cat}</p>
       <h1 class="detail-title">${p.name}</h1>
-      <div class="detail-rate">
-        <span style="color:#ffc107;font-size:1.1rem;">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</span>
-        <span style="font-weight:700;">${p.rating}</span>
-        <span style="color:var(--gray);font-size:.875rem;">(${p.reviews} reviews)</span>
-      </div>
-      <div class="detail-price">
-        <span class="current">${window.fmtINR ? fmtINR(p.price) : '₹'+p.price}</span>
-        ${p.oldPrice ? `<span class="old">${window.fmtINR ? fmtINR(p.oldPrice) : '₹'+p.oldPrice}</span><span class="discount">-${savings}% OFF</span>` : ''}
-      </div>
-      <p class="detail-desc">Premium quality ${p.name} crafted for the modern individual. Featuring superior materials, ergonomic design, and a bold aesthetic that's built to turn heads. Part of the Red Store 2026 Collection.</p>
-      ${p.sizes.length ? `
-        <p class="variant-label">Size</p>
-        <div class="size-options">${p.sizes.map(s => `<button class="size-btn" onclick="selectSize('${s}',this)">${s}</button>`).join('')}</div>` : ''}
-      ${p.colors.length ? `
-        <p class="variant-label">Color</p>
-        <div class="color-options">${p.colors.map(c => `<button class="color-btn" style="background:${c}" onclick="selectColor('${c}',this)" title="${c}"></button>`).join('')}</div>` : ''}
-      <div class="qty-row">
-        <p class="variant-label" style="margin:0">Quantity</p>
-        <div class="qty-control">
-          <button class="qty-btn" onclick="changeQty(-1)">−</button>
-          <span class="qty-num" id="detail-qty">1</span>
-          <button class="qty-btn" onclick="changeQty(1)">+</button>
-        </div>
-      </div>
-      <div class="detail-actions">
-        <button class="add-cart-btn btn-ripple" style="flex:1;border-radius:10px;padding:14px;" onclick="addToCartDetail()">🛒 Add to Cart</button>
-        <a href="cart.html" class="btn-buy" onclick="addToCartDetail()">Buy Now</a>
-      </div>
-      <div class="detail-meta">
-        <span>🚚 <strong>Free Shipping</strong> on orders over ₹1,499</span>
-        <span>🔄 <strong>30-Day Returns</strong> hassle-free</span>
-        <span>✅ <strong>Authentic</strong> guaranteed product</span>
-        <span>🔒 <strong>Secure</strong> payment</span>
-      </div>
+      <div class="detail-rate"><span style="color:#ffc107">${renderStars(p.rating)}</span> <span>${p.rating}</span> <span style="color:var(--gray)">(${p.reviews} reviews)</span></div>
+      <div class="detail-price"><span class="current">${window.fmtINR ? fmtINR(p.price) : '₹'+p.price}</span>${p.oldPrice ? `<span class="old">${window.fmtINR ? fmtINR(p.oldPrice) : '₹'+p.oldPrice}</span><span class="discount">-${savings}%</span>` : ''}</div>
+      <p class="detail-desc">Premium quality product with modern design, durable build, and comfortable everyday performance.</p>
+      ${p.sizes?.length ? `<p class="variant-label">Size</p><div class="size-options">${p.sizes.map((s) => `<button class="size-btn" onclick="selectSize('${s}',this)">${s}</button>`).join('')}</div>` : ''}
+      ${p.colors?.length ? `<p class="variant-label">Color</p><div class="color-options">${p.colors.map((c) => `<button class="color-btn" style="background:${c}" onclick="selectColor('${c}',this)"></button>`).join('')}</div>` : ''}
+      <div class="qty-row"><p class="variant-label" style="margin:0">Quantity</p><div class="qty-control"><button class="qty-btn" onclick="changeQty(-1)">−</button><span class="qty-num" id="detail-qty">1</span><button class="qty-btn" onclick="changeQty(1)">+</button></div></div>
+      <div class="detail-actions"><button class="add-cart-btn btn-ripple" onclick="addToCartDetail()">Add to Cart</button><a href="cart.html" class="btn-buy" onclick="buyNowFromDetail(event)">Buy Now</a></div>
+      <div class="detail-meta"><span>Free shipping over ₹1,499</span><span>30-day returns</span></div>
     </div>`;
 
-  // Related products
-  const related = (window.PRODUCTS || []).filter(x => x.id !== p.id && x.cat === p.cat).slice(0, 4);
+  const related = (window.PRODUCTS || []).filter((x) => String(x.id) !== String(p.id) && x.cat === p.cat).slice(0, 4);
   const relGrid = document.getElementById('related-products');
-  if (relGrid) relGrid.innerHTML = related.map((r,i) => window.renderProductCard(r,i)).join('');
+  if (relGrid) relGrid.innerHTML = related.map((r, i) => window.renderProductCard ? renderProductCard(r, i) : '').join('');
 }
 
 function selectProductThumb(src, el, angleStyle) {
-  document.querySelectorAll('.thumb').forEach(t => {
+  document.querySelectorAll('.thumb').forEach((t) => {
     t.classList.remove('active');
     t.style.borderColor = 'transparent';
   });
@@ -305,42 +136,55 @@ function selectProductThumb(src, el, angleStyle) {
   const mainImg = document.getElementById('main-product-img');
   if (mainImg) {
     mainImg.src = src;
-    mainImg.style.cssText = "max-width:100%;max-height:100%;object-fit:contain;transition: transform 0.1s ease-out; pointer-events: none;" + (angleStyle || "");
+    mainImg.style.cssText = `max-width:100%;max-height:100%;object-fit:contain;${angleStyle || ''}`;
     mainImg.style.display = 'block';
     const placeholder = document.getElementById('main-img-placeholder');
     if (placeholder) placeholder.style.display = 'none';
   }
 }
 
-// Add zoom movement
-document.addEventListener('mousemove', e => {
+function selectSize(s, el) { selectedSize = s; document.querySelectorAll('.size-btn').forEach((b) => b.classList.remove('active')); el.classList.add('active'); }
+function selectColor(c, el) { selectedColor = c; document.querySelectorAll('.color-btn').forEach((b) => b.classList.remove('active')); el.classList.add('active'); }
+function changeQty(d) { productQty = Math.max(1, productQty + d); document.getElementById('detail-qty').textContent = productQty; }
+
+async function addToCartDetail() {
+  if (!window.addToCart) return false;
+  const added = await addToCart(currentProductId, productQty, selectedSize, selectedColor);
+  return Boolean(added);
+}
+
+async function buyNowFromDetail(e) {
+  e.preventDefault();
+  const added = await addToCartDetail();
+  if (added) window.location.href = 'cart.html';
+}
+
+document.addEventListener('mousemove', (e) => {
   const gallery = e.target.closest('.gallery-main');
   if (!gallery) return;
   const img = gallery.querySelector('img');
   if (!img) return;
   const rect = gallery.getBoundingClientRect();
-  const x = (e.clientX - rect.left) / rect.width * 100;
-  const y = (e.clientY - rect.top) / rect.height * 100;
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
   img.style.transformOrigin = `${x}% ${y}%`;
 });
-function selectSize(s, el) { selectedSize = s; document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
-function selectColor(c, el) { selectedColor = c; document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
-function changeQty(d) { productQty = Math.max(1, productQty + d); document.getElementById('detail-qty').textContent = productQty; }
-function addToCartDetail() {
-  if (window.addToCart) addToCart(currentProductId, productQty, selectedSize, selectedColor);
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-  const id = parseInt(new URLSearchParams(window.location.search).get('id') || '1');
-  setTimeout(() => {
-    const p = (window.PRODUCTS || []).find(x => x.id === id) || (window.PRODUCTS || [])[0];
-    renderProductDetail(p);
-  }, 200);
+document.addEventListener('DOMContentLoaded', async () => {
+  const id = decodeURIComponent(new URLSearchParams(window.location.search).get('id') || '');
+  let selectedProduct = null;
+
+  if (id && window.ApiClient) {
+    try { selectedProduct = await window.ApiClient.fetchProductById(id); } catch (_error) { selectedProduct = null; }
+  }
+
+  if (!selectedProduct) selectedProduct = (window.PRODUCTS || []).find((x) => String(x.id) === String(id)) || (window.PRODUCTS || [])[0];
+  renderProductDetail(selectedProduct);
 });
 </script>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/api.js"></script>
 <script src="js/main.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/animations.js"></script>

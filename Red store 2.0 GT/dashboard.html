@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — Red Store</title>
+<title>Dashboard - Red Store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign.css">
 <link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body id="dashboard-page">
@@ -16,149 +18,90 @@
 <div class="page-transition"></div>
 <div id="toast-container"></div>
 
-<nav id="navbar">
-  <a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a>
-  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul>
-  <div class="nav-actions">
-    <a href="cart.html" class="nav-icon-btn cart-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></a>
-    <button id="dark-toggle">🌙</button>
-  </div>
-</nav>
+<nav id="navbar"><a href="index.html" class="nav-logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><span class="logo-text">RED <span>STORE</span></span></a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul><div class="nav-actions"><a href="cart.html" class="nav-icon-btn cart-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></a><button id="dark-toggle"><i class="fa-regular fa-moon" aria-hidden="true"></i></button></div></nav>
 
-<div class="page-hero" style="padding:110px 5% 50px">
-  <div class="page-hero-content">
-    <h1>My Account</h1>
-    <p>Manage your profile, orders and wishlist</p>
-  </div>
-</div>
+<div class="page-hero"><div class="page-hero-content"><h1>My Account</h1><p>Manage profile, orders, wishlist, and addresses.</p></div></div>
 
 <section>
   <div class="dashboard-layout">
-    <!-- Sidebar -->
     <aside class="dash-sidebar">
       <div class="dash-avatar">U</div>
-      <div class="dash-username">User Name</div>
+      <div class="dash-username">User</div>
       <div class="dash-email">user@email.com</div>
       <nav class="dash-nav">
-        <a href="#" class="dash-tab-btn active" data-panel="panel-insights">📊 Insights</a>
-        <a href="#" class="dash-tab-btn" data-panel="panel-profile">👤 Profile</a>
-        <a href="#" class="dash-tab-btn" data-panel="panel-orders">📦 Orders</a>
-        <a href="#" class="dash-tab-btn" data-panel="panel-wishlist">❤️ Wishlist</a>
-        <a href="#" class="dash-tab-btn" data-panel="panel-addresses">📍 Addresses</a>
-        <a href="#" id="logout-btn" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;color:var(--red)">🚪 Logout</a>
+        <a href="#" class="dash-tab-btn active" data-panel="panel-insights">Insights</a>
+        <a href="#" class="dash-tab-btn" data-panel="panel-profile">Profile</a>
+        <a href="#" class="dash-tab-btn" data-panel="panel-orders">Orders</a>
+        <a href="#" class="dash-tab-btn" data-panel="panel-wishlist">Wishlist</a>
+        <a href="#" class="dash-tab-btn" data-panel="panel-addresses">Addresses</a>
+        <a href="#" id="logout-btn" style="color:var(--red)">Logout</a>
       </nav>
     </aside>
 
-    <!-- Content -->
     <div class="dash-content">
-      <!-- Shopping Insights (New) -->
       <div class="dash-panel active" id="panel-insights">
-        <div id="analytics-panel" class="dash-panel active">
-            <div class="panel-header" style="justify-content: space-between;">
-                <h2>Shopping Insights</h2>
-                <select id="insights-range" class="filter-select" onchange="updateAnalyticsFilter()">
-                    <option value="all">All Time</option>
-                    <option value="30">Last 30 Days</option>
-                    <option value="180">Last 6 Months</option>
-                    <option value="365">Last 12 Months</option>
-                </select>
-            </div>
-            <div id="analytics-container">
-                <div class="loader"></div>
-            </div>
-            <div id="trend-section" style="margin-top:30px; display:none;">
-                <h3 style="font-size:0.9rem;margin-bottom:16px;font-weight:700;">Spending Trend</h3>
-                <div id="trend-container"></div>
-            </div>
-        </div>
+        <h2 class="dash-panel-title">Shopping Insights</h2>
+        <div id="analytics-container"></div>
+        <div id="trend-container" style="margin-top:16px"></div>
       </div>
 
-      <!-- Profile Panel -->
       <div class="dash-panel" id="panel-profile">
-        <h2 class="dash-panel-title">Profile Details</h2>
+        <h2 class="dash-panel-title">Profile</h2>
         <form id="profile-form" class="profile-form">
           <div class="form-grid">
-            <div class="form-group"><label>Full Name</label><input class="form-control" id="profile-fullname" type="text"><span class="error-msg"></span></div>
-            <div class="form-group"><label>Email</label><input class="form-control" id="profile-email" type="email" readonly style="opacity:.6"><span class="error-msg"></span></div>
-            <div class="form-group"><label>Phone</label><input class="form-control" id="profile-phone" type="tel" placeholder="+91 98765 43210"></div>
-            <div class="form-group"><label>Date of Birth</label><input class="form-control" type="date"></div>
+            <div class="form-group"><label>Full Name</label><input class="form-control" id="profile-fullname" type="text"></div>
+            <div class="form-group"><label>Email</label><input class="form-control" id="profile-email" type="email" readonly></div>
+            <div class="form-group"><label>Phone</label><input class="form-control" id="profile-phone" type="tel"></div>
           </div>
-          <div style="margin-top:8px">
-            <button type="submit" class="btn-primary btn-ripple" style="padding:12px 28px;border-radius:10px">Save Changes</button>
-          </div>
+          <button type="submit" class="btn-primary btn-ripple">Save Changes</button>
         </form>
-        <div style="margin-top:40px">
-          <h3 style="font-size:1rem;font-weight:800;margin-bottom:16px">Security</h3>
-          <button class="btn-secondary" style="border-radius:10px;padding:12px 24px" onclick="showToast('Password change coming soon!')">🔑 Change Password</button>
-        </div>
       </div>
 
-      <!-- Orders Panel -->
       <div class="dash-panel" id="panel-orders">
         <h2 class="dash-panel-title">Order History</h2>
-        <div style="overflow-x:auto">
-          <table class="order-table">
-            <thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody id="orders-tbody"></tbody>
-          </table>
-        </div>
+        <div style="overflow-x:auto"><table class="order-table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="orders-tbody"></tbody></table></div>
       </div>
 
-      <!-- Wishlist Panel -->
       <div class="dash-panel" id="panel-wishlist">
-        <h2 class="dash-panel-title">My Wishlist</h2>
+        <h2 class="dash-panel-title">Wishlist</h2>
         <div class="products-grid" id="wishlist-grid"></div>
       </div>
 
-      <!-- Addresses Panel -->
       <div class="dash-panel" id="panel-addresses">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
-          <h2 class="dash-panel-title" style="margin-bottom:0;">Saved Addresses</h2>
-          <button class="btn-primary" style="padding:10px 20px;border-radius:10px;font-size:.85rem;" onclick="openAddressModal()">+ Add New</button>
-        </div>
-        <div id="address-list" class="address-grid">
-          <!-- Addresses will be injected here -->
-          <div class="loader-mini"></div>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 class="dash-panel-title" style="margin:0">Addresses</h2><button class="btn-primary" onclick="openAddressModal()">Add New</button></div>
+        <div id="address-list" class="address-grid"></div>
       </div>
     </div>
   </div>
 
-  <!-- Address Modal -->
-  <div id="address-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="modal-title">Add New Address</h2>
-        <button class="modal-close" onclick="closeAddressModal()">✕</button>
-      </div>
+  <div id="address-modal" class="modal" style="display:none">
+    <div class="modal-content" style="max-width:720px;margin:8vh auto;background:var(--black-2);border:1px solid var(--border);border-radius:12px;padding:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 id="modal-title" style="margin:0">Add Address</h2><button class="modal-close" onclick="closeAddressModal()">✕</button></div>
       <form id="address-form" onsubmit="saveAddress(event)">
-        <input type="hidden" id="address-id">
         <div class="form-grid">
-          <div class="form-group full"><label>Address Label (e.g. Home, Office)</label><input class="form-control" id="addr-label" type="text" placeholder="Home" required></div>
-          <div class="form-group"><label>Full Name</label><input class="form-control" id="addr-name" type="text" required></div>
-          <div class="form-group"><label>Phone Number</label><input class="form-control" id="addr-phone" type="tel" required></div>
-          <div class="form-group full"><label>Street Address</label><input class="form-control" id="addr-street" type="text" required></div>
+          <div class="form-group full"><label>Label</label><input class="form-control" id="addr-label" type="text" required></div>
+          <div class="form-group"><label>Name</label><input class="form-control" id="addr-name" type="text" required></div>
+          <div class="form-group"><label>Phone</label><input class="form-control" id="addr-phone" type="tel" required></div>
+          <div class="form-group full"><label>Street</label><input class="form-control" id="addr-street" type="text" required></div>
           <div class="form-group"><label>City</label><input class="form-control" id="addr-city" type="text" required></div>
-          <div class="form-group"><label>State & ZIP</label><input class="form-control" id="addr-state-zip" type="text" placeholder="Maharashtra, 400050" required></div>
+          <div class="form-group"><label>State & ZIP</label><input class="form-control" id="addr-state-zip" type="text" required></div>
         </div>
-        <div style="margin-top:24px;display:flex;gap:12px;">
-          <button type="submit" class="btn-primary flex-1">Save Address</button>
-          <button type="button" class="btn-secondary" onclick="closeAddressModal()">Cancel</button>
-        </div>
+        <div style="display:flex;gap:10px;margin-top:14px"><button type="submit" class="btn-primary">Save Address</button><button type="button" class="btn-secondary" onclick="closeAddressModal()">Cancel</button></div>
       </form>
-    </div>
-  </div>
     </div>
   </div>
 </section>
 
-<footer style="background:var(--black-2);border-top:1px solid var(--border);padding:30px 5%;text-align:center;margin-top:40px">
-  <p style="color:var(--gray);font-size:.85rem">© 2026 Red Store. All rights reserved.</p>
-</footer>
+<footer style="background:var(--black-2);border-top:1px solid var(--border);padding:24px 5%;text-align:center"><p style="color:var(--gray);font-size:.85rem">© 2026 Red Store. All rights reserved.</p></footer>
 <button id="back-top"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="js/main.js"></script><script src="js/cart.js"></script><script src="js/animations.js"></script><script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
+

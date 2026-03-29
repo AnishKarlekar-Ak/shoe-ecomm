@@ -1,5 +1,5 @@
 /* ===== PRODUCTS DATA (Prices in INR ₹) ===== */
-const PRODUCTS = [
+let PRODUCTS = [
   { id:1, name:'Red Runner X9', cat:'Footwear', price:10999, oldPrice:14999, rating:4.8, reviews:124, badge:'New', img:'images/products/red-runner-x9-side.png', gallery: ['images/products/red-runner-x9-side.png', 'images/products/red-runner-x9-top.png', 'images/products/red-runner-x9-front-back.png'], colors:[], sizes:['6','7','8','9','10','11'] },
   { id:2, name:'Stealth Hoodie', cat:'Clothing', price:7499, oldPrice:9999, rating:4.6, reviews:89, badge:'Sale', img:'images/products/product-2.png', colors:[], sizes:['XS','S','M','L','XL'] },
   { id:3, name:'RedCore Watch', cat:'Accessories', price:20999, oldPrice:27999, rating:4.9, reviews:211, badge:'Hot', img:'images/products/redcore-watch.png', gallery: ['images/products/redcore-watch.png', 'images/products/redcore-watch-side1.png', 'images/products/redcore-watch-side2.png'], colors:[], sizes:[] },
@@ -31,6 +31,10 @@ const $ = sel => document.querySelector(sel);
 const $$ = sel => document.querySelectorAll(sel);
 const on = (el, ev, fn) => el && el.addEventListener(ev, fn);
 
+function idAsJsString(id) {
+  return JSON.stringify(String(id));
+}
+
 /* ===== DARK MODE ===== */
 function initDarkMode() {
   const btn = $('#dark-toggle');
@@ -47,7 +51,9 @@ function initDarkMode() {
 }
 function updateDarkIcon(theme) {
   const btn = $('#dark-toggle');
-  if (btn) btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+  if (btn) btn.innerHTML = theme === 'dark'
+    ? '<i class="fa-regular fa-sun" aria-hidden="true"></i>'
+    : '<i class="fa-regular fa-moon" aria-hidden="true"></i>';
 }
 
 /* ===== LOADER ===== */
@@ -143,7 +149,7 @@ function initSearch() {
 function showSearchResults(results, overlay) {
   let list = overlay.querySelector('.search-results');
   if (!list) { list = document.createElement('ul'); list.className = 'search-results'; list.style.cssText = 'list-style:none;padding:16px 0 0;max-height:300px;overflow-y:auto;'; overlay.querySelector('.search-box').after(list); }
-  list.innerHTML = results.length ? results.map(p => `<li style="padding:10px 8px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="location.href='product.html?id=${p.id}'"><strong>${p.name}</strong> <span style="color:#888;font-size:.8rem;">— ${p.cat}</span> <span style="color:#e60000;font-weight:700;float:right;">${fmtINR(p.price)}</span></li>`).join('') : '<li style="padding:10px 8px;color:#888;">No products found.</li>';
+  list.innerHTML = results.length ? results.map(p => `<li style="padding:10px 8px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="location.href='product.html?id=${encodeURIComponent(String(p.id))}'"><strong>${p.name}</strong> <span style="color:#888;font-size:.8rem;">— ${p.cat}</span> <span style="color:#e60000;font-weight:700;float:right;">${fmtINR(p.price)}</span></li>`).join('') : '<li style="padding:10px 8px;color:#888;">No products found.</li>';
 }
 
 /* ===== TOAST ===== */
@@ -152,7 +158,7 @@ function showToast(msg, type = 'success') {
   if (!container) { container = document.createElement('div'); container.id = 'toast-container'; document.body.appendChild(container); }
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
-  toast.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span><span>${msg}</span>`;
+  toast.innerHTML = `<span class="toast-icon">${type === 'success' ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i>' : '<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i>'}</span><span>${msg}</span>`;
   container.appendChild(toast);
   setTimeout(() => toast.remove(), 3200);
 }
@@ -168,6 +174,7 @@ function initLazyLoad() {
 
 /* ===== PRODUCT CARD RENDER ===== */
 function renderProductCard(p, index = 0) {
+  const idLiteral = idAsJsString(p.id);
   const savings = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
   const imgHtml = p.img
     ? `<img src="${p.img}" alt="${p.name}" loading="lazy" class="main-card-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
@@ -180,37 +187,48 @@ function renderProductCard(p, index = 0) {
     </div>` : '';
 
   return `
-  <div class="product-card" style="animation-delay:${index * 0.07}s" data-id="${p.id}" onclick="window.location.href='product.html?id=${p.id}'">
+  <div class="product-card" style="animation-delay:${index * 0.07}s" data-id="${String(p.id)}" onclick="window.location.href='product.html?id=${encodeURIComponent(String(p.id))}'">
     <div class="product-img">
       ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
       ${imgHtml}
-      <button class="product-wishlist" onclick="event.stopPropagation(); toggleWishlist(${p.id}, this)" title="Wishlist" aria-label="Add to wishlist">♡</button>
+      <button class="product-wishlist" onclick="event.stopPropagation(); toggleWishlist(${idLiteral}, this)" title="Wishlist" aria-label="Add to wishlist">♡</button>
       <div class="product-actions">
-        <button class="quick-btn" onclick="event.stopPropagation(); openQuickView(${p.id})">Quick View</button>
-        <button class="quick-btn" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Cart</button>
+        <button class="quick-btn" onclick="event.stopPropagation(); openQuickView(${idLiteral})">Quick View</button>
+        <button class="quick-btn" onclick="event.stopPropagation(); addToCart(${idLiteral})">Add to Cart</button>
       </div>
     </div>
     <div class="product-info">
       <p class="product-cat">${p.cat}</p>
       <p class="product-name">${p.name}</p>
       <div class="product-rate">
-        <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))}</span>
+        <span class="stars">${renderStars(p.rating)}</span>
         <span class="rate-count">(${p.reviews})</span>
       </div>
       ${colorHtml}
-      ${p.badge === 'New' ? `<div class="delivery-info"><span>🚀</span> 30 Min Delivery</div>` : ''}
+      ${p.badge === 'New' ? `<div class="delivery-info"><span><i class="fa-solid fa-bolt" aria-hidden="true"></i></span> 30 Min Delivery</div>` : ''}
       <div class="product-price">
         <span class="price-current">${fmtINR(p.price)}</span>
         ${p.oldPrice ? `<span class="price-old">${fmtINR(p.oldPrice)}</span><span class="price-save">-${savings}%</span>` : ''}
       </div>
-      <button class="add-cart-btn btn-ripple" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Cart</button>
+      <button class="add-cart-btn btn-ripple" onclick="event.stopPropagation(); addToCart(${idLiteral})">Add to Cart</button>
     </div>
   </div>`;
 }
 
 function getCatEmoji(cat) {
-  const map = { Footwear:'👟', Clothing:'👕', Accessories:'⌚', Bags:'🎒' };
-  return map[cat] || '🛍️';
+  const map = {
+    Footwear: '<i class="fa-solid fa-shoe-prints" aria-hidden="true"></i>',
+    Clothing: '<i class="fa-solid fa-shirt" aria-hidden="true"></i>',
+    Accessories: '<i class="fa-regular fa-clock" aria-hidden="true"></i>',
+    Bags: '<i class="fa-solid fa-briefcase" aria-hidden="true"></i>'
+  };
+  return map[cat] || '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>';
+}
+
+function renderStars(rating) {
+  const full = Math.max(0, Math.floor(Number(rating) || 0));
+  const empty = Math.max(0, 5 - full);
+  return `${'<i class="fa-solid fa-star" aria-hidden="true"></i>'.repeat(full)}${'<i class="fa-regular fa-star" aria-hidden="true"></i>'.repeat(empty)}`;
 }
 
 /* ===== HOME PAGE PRODUCTS ===== */
@@ -222,13 +240,30 @@ function renderHomeProducts() {
   if (trending) trending.innerHTML = PRODUCTS.slice(4).map((p, i) => renderProductCard(p, i)).join('');
 }
 
+async function hydrateProductsFromApi() {
+  if (!window.ApiClient) return;
+  try {
+    const apiProducts = await window.ApiClient.fetchProducts();
+    if (Array.isArray(apiProducts) && apiProducts.length > 0) {
+      PRODUCTS = apiProducts;
+      window.PRODUCTS = PRODUCTS;
+    }
+  } catch (_error) {
+    // Keep local fallback data when backend is unavailable.
+  } finally {
+    // Notify page-specific scripts (shop/cart/product) that product data is available.
+    window.dispatchEvent(new CustomEvent('products:updated'));
+  }
+}
+
 /* ===== WISHLIST ===== */
 function getWishlist() { return JSON.parse(localStorage.getItem('wishlist') || '[]'); }
 function saveWishlist(w) { localStorage.setItem('wishlist', JSON.stringify(w)); }
 function toggleWishlist(id, btn) {
-  let w = getWishlist();
-  const idx = w.indexOf(id);
-  if (idx === -1) { w.push(id); btn.textContent = '♥'; btn.classList.add('active'); showToast('Added to wishlist!'); }
+  const normalizedId = String(id);
+  let w = getWishlist().map((item) => String(item));
+  const idx = w.indexOf(normalizedId);
+  if (idx === -1) { w.push(normalizedId); btn.textContent = '♥'; btn.classList.add('active'); showToast('Added to wishlist!'); }
   else { w.splice(idx, 1); btn.textContent = '♡'; btn.classList.remove('active'); showToast('Removed from wishlist', 'error'); }
   saveWishlist(w);
   btn.classList.add('wishlist-active-anim');
@@ -237,10 +272,11 @@ function toggleWishlist(id, btn) {
 
 /* ===== QUICK VIEW MODAL ===== */
 function openQuickView(id) {
-  const p = PRODUCTS.find(x => x.id === id);
+  const p = PRODUCTS.find(x => String(x.id) === String(id));
   if (!p) return;
   const modal = $('#quick-view-modal');
   if (!modal) return;
+  const idLiteral = idAsJsString(p.id);
   const savings = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
   const imgContent = p.img
     ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:contain;transform:scale(1.2);" onerror="this.style.display='none';this.nextSibling.style.display='flex'">
@@ -257,8 +293,8 @@ function openQuickView(id) {
           ${p.oldPrice ? `<span style="color:#888;text-decoration:line-through;margin-left:10px;">${fmtINR(p.oldPrice)}</span><span style="color:#22c55e;font-weight:700;margin-left:8px;">-${savings}%</span>` : ''}
         </div>
         ${p.sizes.length ? `<p style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Size</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">${p.sizes.map(s => `<button class="size-btn" onclick="this.parentNode.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${s}</button>`).join('')}</div>` : ''}
-        <button class="add-cart-btn btn-ripple" onclick="addToCart(${p.id});closeModal()" style="margin-top:8px;">Add to Cart</button>
-        <a href="product.html?id=${p.id}" class="btn-secondary" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;border-radius:8px;padding:10px;">View Full Details →</a>
+        <button class="add-cart-btn btn-ripple" onclick="addToCart(${idLiteral});closeModal()" style="margin-top:8px;">Add to Cart</button>
+        <a href="product.html?id=${encodeURIComponent(String(p.id))}" class="btn-secondary" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;border-radius:8px;padding:10px;">View Full Details →</a>
       </div>
     </div>`;
   modal.classList.add('active');
@@ -290,7 +326,7 @@ function initScrollReveal() {
 }
 
 /* ===== INIT ===== */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   initDarkMode();
   initLoader();
   initNavbar();
@@ -298,6 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearch();
   initLazyLoad();
   initScrollReveal();
+  await hydrateProductsFromApi();
   renderHomeProducts();
 
   // Modal close buttons
